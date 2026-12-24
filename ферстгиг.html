@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstGig: найди первого заказчика</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2ee;--panel:#fff;--ink:#141414;--mute:#666a63;--hi:#ff4f1f;--line:#141414;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121311;--panel:#1c1e1a;--ink:#f1f2ee;--mute:#a2a69d;--line:#565a51}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif}
+header{padding:28px 5vw 22px;border-bottom:2px solid var(--line)}
+h1{margin:0;font:800 clamp(34px,7vw,76px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+h1 i{font-style:normal;color:var(--hi)}
+header p{margin:10px 0 0;font-size:18px;max-width:34em}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;padding:28px 5vw}
+label{display:block;margin:16px 0 5px;font-weight:600}
+input,textarea,select{width:100%;padding:11px 12px;font:inherit;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:10px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button{margin-top:14px;padding:12px 18px;font:600 15px Onest,sans-serif;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:99px;cursor:pointer}
+#go{width:100%;background:var(--hi);color:#141414;border-color:var(--hi);font-size:17px}
+button:disabled{opacity:.5}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;align-content:start}
+#list:empty::after{content:"Тут появятся каналы. Заполни поля и нажми «Найти».";color:var(--mute);border:2px dashed var(--line);border-radius:14px;padding:60px 24px;text-align:center;grid-column:1/-1}
+#list div{transition:transform .15s}#list div:hover{transform:translateY(-4px)}
+img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+a{color:var(--ink);font-weight:600;text-decoration-color:var(--hi);text-underline-offset:3px;overflow-wrap:anywhere}
+small{display:block;color:var(--mute)}#st{font-weight:600}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:2px solid var(--line)}
+nav a{text-decoration:none}.logo{font:800 22px Unbounded,sans-serif}.logo i{font-style:normal;color:var(--hi)}
+.btn{display:inline-block;background:var(--hi);color:#141414;padding:12px 22px;border-radius:99px;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:9vh 5vw}
+.hero h2{font:800 clamp(30px,5.4vw,68px)/1.08 Unbounded,sans-serif;margin:0 0 24px;letter-spacing:-.03em}
+.hero mark{background:var(--hi);color:#141414;padding:0 .12em}
+.hero p{font-size:19px;max-width:32em}
+.chat p{background:var(--panel);border:2px solid var(--line);border-radius:22px 22px 22px 4px;padding:18px;box-shadow:8px 8px 0 var(--line);transform:rotate(-2deg)}
+.chat p+p{background:var(--hi);color:#141414;border-radius:22px 22px 4px 22px;transform:rotate(2deg);margin-left:12%}
+.why{background:#141414;color:#f1f2ee;padding:64px 5vw}
+.why h3{font:800 clamp(24px,3.4vw,40px)/1.2 Unbounded,sans-serif;margin:0 0 20px;max-width:18em}
+.why p{max-width:38em;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:56px 5vw;margin:0;list-style-position:inside;font:800 26px Unbounded,sans-serif}
+.steps span{display:block;font:400 16px Onest,sans-serif;margin-top:8px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.place{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+</style></head><body><nav><a class="logo" href="#home">first<i>gig</i></a><a class="btn" href="#find">Найти заказчика</a></nav>
+<div id="home">
+<section class="hero"><div><h2>Умеешь делать. А <mark>кому</mark> это продать?</h2>
+<p>В 2026 году многие новички чему-то научились, но не могут найти ни работу, ни первого заказчика.</p>
+<a class="btn" href="#find">Найти своего первого</a></div>
+<div class="chat" aria-hidden="true"><p>Выложил объявление. Жду. Никто не пишет…</p><p>Тогда напиши первым. Вот кому.</p></div></section>
+<section class="why"><h3>Я сделал это, потому что сам ищу заказчиков</h3>
+<p>Объявление висит, а сообщений нет. Где искать людей, которым нужна твоя работа, новичку никто не показывает. firstgig помогает найти тех, кому можно предложить услугу, и начать разговор.</p></section>
+<ol class="steps"><li>Выбери навык<span>Обложки, монтаж, сайты или дизайн.</span></li><li>Найди каналы<span>Свежие украинские YouTube-каналы из нужной сферы.</span></li><li>Напиши первым<span>Покажи пример. Заказ никто не гарантирует, но так тебя заметят.</span></li></ol>
+</div>
+
+<main id="find" hidden><section>
+<label for="skill">Что ты делаешь</label><select id="skill"><option>обкладинки для YouTube</option><option>монтаж відео</option><option>прості сайти</option><option>дизайн для соцмереж</option></select>
+<div id="cityBox" hidden><label for="city">Какой город?</label><input id="city" list="cities" placeholder="Начни вводить: Дні…" autocomplete="off"><datalist id="cities"><option value="Київ"><option value="Харків"><option value="Одеса"><option value="Дніпро"><option value="Львів"><option value="Запоріжжя"><option value="Кривий Ріг"><option value="Миколаїв"><option value="Вінниця"><option value="Херсон"><option value="Полтава"><option value="Чернігів"><option value="Черкаси"><option value="Житомир"><option value="Суми"><option value="Хмельницький"><option value="Чернівці"><option value="Рівне"><option value="Кропивницький"><option value="Івано-Франківськ"><option value="Тернопіль"><option value="Луцьк"><option value="Ужгород"><option value="Кременчук"><option value="Біла Церква"><option value="Павлоград"><option value="Кам’янське"><option value="Нікополь"><option value="Мукачево"><option value="Бровари"><option value="Бориспіль"><option value="Ірпінь"><option value="Буча"><option value="Умань"><option value="Дрогобич"><option value="Стрий"><option value="Коломия"><option value="Калуш"><option value="Ковель"><option value="Шептицький"><option value="Бердичів"><option value="Конотоп"><option value="Шостка"><option value="Ніжин"><option value="Прилуки"><option value="Лубни"><option value="Миргород"><option value="Олександрія"><option value="Самар"><option value="Ізмаїл"></datalist></div>
+<label for="niche">Кого ищем</label><select id="niche"></select>
+
+
+<button id="go">Найти каналы</button>
+<p id="st" role="status"></p>
+<p>Не только ютуб: <a id="maps" target="_blank">бизнесы на Google Картах</a></p>
+<label for="msg">Первое сообщение (подправь под клиента)</label><textarea id="msg" rows="4"></textarea>
+<button id="copy">Скопировать сообщение</button>
+</section><div id="list"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+function add(tag,parent,props){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
+const N={
+'Ремонт і будівництво':['ремонт квартир під ключ','будівництво будинку','меблі на замовлення'],
+'Авто і СТО':['СТО ремонт авто','автоелектрик ремонт','детейлінг авто'],
+'Репетитори й освіта':['репетитор англійської урок','підготовка до НМТ','уроки математики'],
+'IT':['уроки програмування українською','огляд комп\'ютера збірка','налаштування сайту'],
+'Краса':['манікюр майстер урок','барбер стрижка','візажист макіяж'],
+'Село і господарство':['пасіка бджоли','розсадник саджанці','фермерське господарство'],
+'Ігри':['проходження гри українською','майнкрафт українською','стрім нарізка українською'],
+'Політика':['політичний огляд тижня','аналіз новин України','політичний подкаст українською'],
+'Історія':['історія України пояснення','цікаві історичні факти українською','документальне відео історія'],
+'Стікмени й анімація':['стікмен анімація українською','анімаційні історії українською','мальована анімація пояснення'],
+'Дитячі канали':['дитячі мультики українською','казки для дітей українською','розвиваючі відео для дітей']};
+for(const k in N)$('niche').add(new Option(k));
+function fill(){
+  $('maps').href='https://www.google.com/maps/search/'+encodeURIComponent(N[$('niche').value][0]+' Україна');
+  $('msg').value='Привіт! Бачу, ви працюєте в темі «'+$('niche').value+'». Я роблю '+$('skill').value+' і хочу запропонувати вам свій варіант. Можна показати приклад?';
+}
+$('niche').onchange=$('skill').onchange=fill;fill();
+$('copy').onclick=()=>navigator.clipboard.writeText($('msg').value).then(()=>$('copy').textContent='Скопировано',()=>$('msg').select());
+$('go').onclick=async()=>{
+  $('list').textContent='';$('st').textContent='Загружаю…';
+  try{
+    const r=await fetch('channels.json',{cache:'no-store'});
+    if(!r.ok)throw Error(r.status);
+    const data=await r.json(),rows=data.niches[$('niche').value]||[];
+    rows.forEach((c,i)=>{
+      const d=add('div',$('list'),{});
+      add('img',d,{src:c.img,alt:c.video});
+      add('a',d,{href:'https://www.youtube.com/channel/'+c.id+'/videos',target:'_blank',textContent:(i+1)+'. '+c.name});
+      add('small',d,{textContent:c.views+' просмотров, '+new Date(c.date).toLocaleDateString('ru')});
+    });
+    $('st').textContent='Каналов: '+rows.length+'. Обновлено '+new Date(data.updated).toLocaleDateString('ru');
+  }catch(e){$('st').textContent='Список ещё не собран. Он появляется после запуска обновления на GitHub.'}
+};
+const yt=$('go').onclick;
+const isSite=()=>$('skill').value==='прості сайти';
+function mode(){
+  const on=isSite();$('cityBox').hidden=!on;$('list').textContent='';$('st').textContent='';
+  for(const id of ['niche']){$(id).hidden=on;$(id).labels[0].hidden=on}
+  $('maps').parentElement.hidden=on;
+  $('go').textContent=on?'Найти заведения':'Найти каналы';
+  if(on)$('msg').value='Добрий день! Я роблю прості сайти. Не знайшов сайту вашого закладу і хочу показати, як він міг би виглядати. Надіслати приклад?';
+}
+$('skill').onchange=()=>{fill();mode()};
+$('niche').onchange=()=>{fill();if(isSite())mode()};
+$('go').onclick=async()=>{
+  if(!isSite())return yt();
+  const city=$('city').value.trim().replace(/["\\]/g,'');
+  if(!city){$('st').textContent='Сначала напиши город.';return}
+  $('go').disabled=true;$('list').textContent='';$('st').textContent='Ищу, это может занять до минуты…';
+  const f='["name"][!"website"][!"contact:website"][!"url"];';
+  const query='[out:json][timeout:60];area["ISO3166-1"="UA"]->.u;node(area.u)["place"~"^(city|town)$"]["name"="'+city+'"]->.c;('+
+    'nwr(around.c:7000)["amenity"~"^(cafe|restaurant|dentist|veterinary|car_wash)$"]'+f+
+    'nwr(around.c:7000)["shop"~"^(hairdresser|beauty|florist|bakery|car_repair|furniture)$"]'+f+');out tags 60;';
+  try{
+    let items,err;
+    for(const url of ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter']){
+      try{
+        const r=await fetch(url,{method:'POST',body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(70000)});
+        if(!r.ok)throw Error(r.status);
+        items=(await r.json()).elements;break;
+      }catch(e){err=e}
+    }
+    if(!items)throw err;
+    for(const e of items){
+      const t=e.tags,d=add('div',$('list'),{className:'place'});
+      add('a',d,{target:'_blank',textContent:t.name,href:'https://www.google.com/maps/search/'+encodeURIComponent(t.name+' '+city)});
+      add('small',d,{textContent:[t.amenity||t.shop,t['addr:street'],t.phone||t['contact:phone']].filter(Boolean).join(' · ')});
+    }
+    $('st').textContent=items.length?'Найдено: '+items.length+'. Перед сообщением проверь на картах, что сайта правда нет.':'Ничего не нашлось. Проверь название города (по-украински).';
+  }catch(e){$('st').textContent='Сервис карт не ответил ('+e.message+'). '+(location.protocol==='file:'?'Страница открыта как файл: запусти её через localhost или GitHub Pages.':'Попробуй через минуту.');
+    add('a',$('list'),{className:'btn',target:'_blank',textContent:'Пока открыть Google Карты →',href:'https://www.google.com/maps/search/'+encodeURIComponent('кафе салон СТО '+city)})}
+  $('go').disabled=false;
+};
+function route(){const f=location.hash==='#find';$('find').hidden=!f;$('home').hidden=f;scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
